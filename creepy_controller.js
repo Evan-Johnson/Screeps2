@@ -49,14 +49,14 @@ module.exports = {
             if(Game.creeps[name].memory.role == "recovery")
             {
                 num_creeps.recovery++;
-                roleHarvester.run(Game.creeps[name], Game.spawns["SPAWNY"]);
+                roleHarvester.run(Game.creeps[name], spawny);
             } else if (Game.creeps[name].memory.role == "bobby_builds") {
                 num_creeps.recovery_bob++;
                 roleBuilder.run(Game.creeps[name]);
             } else if (Game.creeps[name].memory.role == "harvester")
             {
                 num_creeps.harvester++;
-                roleHarvester.run(Game.creeps[name], Game.spawns["SPAWNY"]);
+                roleHarvester.run(Game.creeps[name], spawny);
             } else if (Game.creeps[name].memory.role == "builder")
             {
                 num_creeps.builder++;
@@ -87,7 +87,7 @@ module.exports = {
             }
         }
         
-        var current_energy = Game.spawns["SPAWNY"].room.energyAvailable;
+        var current_energy = spawny.room.energyAvailable;
         //var ext = filter(Game.structures, function(structure){
         //    if (structure.structureType == STRUCTURE_EXTENSION){
         //        current_energy += structure.energy;

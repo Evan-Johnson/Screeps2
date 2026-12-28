@@ -30,11 +30,14 @@ Avg: 8.95	Total: 26.86	Ticks: 3
 
 module.exports.loop = function () 
 {
+    // first spawn we own, whatever it is called
+    var spawn = Object.values(Game.spawns)[0];
+    if (!spawn) return;
+
     //run creep manager
-    creepyControl.run(Game.spawns.SPAWNY);
-    
-    
-    var tower_structure = Game.spawns.SPAWNY.room.find(FIND_STRUCTURES, {
+    creepyControl.run(spawn);
+
+    var tower_structure = spawn.room.find(FIND_STRUCTURES, {
        filter: (structure) => {
            return (structure.structureType == STRUCTURE_TOWER)
        } 
@@ -42,7 +45,7 @@ module.exports.loop = function ()
 
     // run tower control
     for (var i = 0; i < tower_structure.length; i++) {
-        towerControl.run(tower_structure[i], Game.spawns.SPAWNY);
+        towerControl.run(tower_structure[i], spawn);
     }
     
 };
