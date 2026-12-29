@@ -124,7 +124,7 @@ module.exports = {
         } else if (current_energy >= 250 && (Object.keys(Game.creeps).length < 2 || (num_creeps.harvester < 1 && num_creeps.recovery < max_recovery))) {
             spawny.spawnCreep(creep_components["harvester"], "recovery_harvey" + Math.floor(Math.random() * 1000), {memory: {role: "recovery"}});
             console.log("recovery unit in bound");
-        } else if (current_energy >= 250 && Object.keys(Game.creeps).length < 4) {
+        } else if (current_energy >= 250 && Object.keys(Game.creeps).length < 5) {
             spawny.spawnCreep(creep_components["bobby_builds"], "recov_bob" + Math.floor(Math.random() * 1000), {memory: {role: "bobby_builds"}});
         } else if (current_energy >= 450 && num_creeps.tower_slave < 1) {
             spawny.spawnCreep(creep_components["tower_simp"], "tower_boy" + Math.floor(Math.random() * 1000), {memory: {role: "tower_simp"}});
