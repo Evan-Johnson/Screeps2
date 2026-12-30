@@ -33,7 +33,7 @@ module.exports = {
 
         //creep_components will get higher and higher as more and more extensions are put in place
         var creep_components = { //1100 to spare at least, soon to be 1300
-            "fat_harvester": [WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE],//800 MOVE, MOVE],//900 MOVE, MOVE], //1000 +
+            "fat_harvester": [WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE],//800 MOVE, MOVE],//900 MOVE, MOVE], //1000 +
             "harvester": [WORK, MOVE, CARRY, CARRY], //250
             //"upgrader": [WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE],  //1000 +
             "builder": [WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE],//800 MOVE, MOVE, MOVE, MOVE],    //1000 +
