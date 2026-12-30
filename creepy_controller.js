@@ -33,10 +33,10 @@ module.exports = {
 
         //creep_components will get higher and higher as more and more extensions are put in place
         var creep_components = { //1100 to spare at least, soon to be 1300
-            "fat_harvester": [WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE], //1000 +
+            "fat_harvester": [WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE],//800 MOVE, MOVE],//900 MOVE, MOVE], //1000 +
             "harvester": [WORK, MOVE, CARRY, CARRY], //250
             //"upgrader": [WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE],  //1000 +
-            "builder": [WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE],    //1000 +
+            "builder": [WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE],//800 MOVE, MOVE, MOVE, MOVE],    //1000 +
             "voyager": [CLAIM, MOVE, MOVE], //700?
             "bobby_builds": [WORK, MOVE, CARRY, CARRY], //250
             "tower_simp": [WORK, WORK, MOVE, CARRY, CARRY, CARRY] //350?
@@ -115,16 +115,16 @@ module.exports = {
             console.log("it smells like uppity in here");
         } else
         */
-        if (current_energy >= 1000 && num_creeps.harvester < max_harvesters) {
+        if (current_energy >= 800 && num_creeps.harvester < max_harvesters) {
             spawny.spawnCreep(creep_components["fat_harvester"], "fat_harvey" + Math.floor(Math.random() * 1000), {memory: {role: "harvester"}});
             console.log("swear to god me too, no _____ Weinstein");
-        } else if (current_energy >= 1000 && num_creeps.builder < max_builders && num_creeps.harvester >= max_harvesters) {
+        } else if (current_energy >= 800 && num_creeps.builder < max_builders && num_creeps.harvester >= max_harvesters) {
             spawny.spawnCreep(creep_components["builder"], "fat_bob" + Math.floor(Math.random() * 1000), {memory: {role: "builder"}});
             console.log("CAN WE FIX IT?!");
         } else if (current_energy >= 250 && (Object.keys(Game.creeps).length < 2 || (num_creeps.harvester < 1 && num_creeps.recovery < max_recovery))) {
             spawny.spawnCreep(creep_components["harvester"], "recovery_harvey" + Math.floor(Math.random() * 1000), {memory: {role: "recovery"}});
             console.log("recovery unit in bound");
-        } else if (current_energy >= 250 && Object.keys(Game.creeps).length < 5) {
+        } else if (current_energy >= 250 && Object.keys(Game.creeps).length < 3) {
             spawny.spawnCreep(creep_components["bobby_builds"], "recov_bob" + Math.floor(Math.random() * 1000), {memory: {role: "bobby_builds"}});
         } else if (current_energy >= 450 && num_creeps.tower_slave < 1) {
             spawny.spawnCreep(creep_components["tower_simp"], "tower_boy" + Math.floor(Math.random() * 1000), {memory: {role: "tower_simp"}});
