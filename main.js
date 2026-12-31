@@ -2,6 +2,9 @@ var creepyControl = require('creepy_controller');
 var towerControl = require('tower_controller');
 //const profiler = require('screeps-profiler');
 
+// how often (in ticks) to look for newly built towers
+var TOWER_SEARCH_INTERVAL = 50;
+
 // This line monkey patches the global prototypes.
 /*profiler.enable();
 module.exports.loop = function() {
@@ -37,15 +40,23 @@ module.exports.loop = function ()
     //run creep manager
     creepyControl.run(spawn);
 
-    var tower_structure = spawn.room.find(FIND_STRUCTURES, {
-       filter: (structure) => {
-           return (structure.structureType == STRUCTURE_TOWER)
-       } 
-    });
+    // forget creeps that have died, otherwise Memory grows forever and costs CPU to parse every tick
+    for (var name in Memory.creeps) {
+        if (!Game.creeps[name])
+            delete Memory.creeps[name];
+    }
+
+    // look the towers up by id, and only search the room for them every so often
+    if (!Memory.towerIds || Game.time % TOWER_SEARCH_INTERVAL == 0) {
+        Memory.towerIds = spawn.room.find(FIND_MY_STRUCTURES, {
+            filter: (structure) => structure.structureType == STRUCTURE_TOWER
+        }).map((tower) => tower.id);
+    }
 
     // run tower control
-    for (var i = 0; i < tower_structure.length; i++) {
-        towerControl.run(tower_structure[i], spawn);
+    for (var i = 0; i < Memory.towerIds.length; i++) {
+        var tower = Game.getObjectById(Memory.towerIds[i]);
+        if (tower)
+            towerControl.run(tower, spawn);
     }
-    
 };

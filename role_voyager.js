@@ -1,3 +1,4 @@
+var moveTo = require('move_to');
 var newRoom = require('new_room');
 var getGold = require('get_gold');
 var returnGold = require('return_gold');
@@ -19,7 +20,7 @@ module.exports = {
 
                 if(reserveResult == ERR_NOT_IN_RANGE){
 
-                    creep.moveTo(ctrl);
+                    moveTo.run(creep, ctrl);
                 }
             /*
             if (creep.memory.twerking) {
